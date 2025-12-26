@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Zubayr Foods | Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body { font-family: Arial; background:#f4f4f4; margin:0 }
+header { background:#b30000; color:#fff; padding:15px; text-align:center }
+.container { padding:20px }
+.hidden { display:none }
+
+input, select, button {
+    width:100%; padding:10px; margin:6px 0
+}
+button {
+    background:#b30000; color:white; border:none; border-radius:5px
+}
+.card {
+    background:white; padding:15px; border-radius:10px; margin-bottom:20px
+}
+table {
+    width:100%; border-collapse:collapse; background:white
+}
+th,td {
+    border:1px solid #ddd; padding:8px; text-align:center
+}
+th { background:#b30000; color:white }
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginBox">
+    <div class="card">
+        <h2>🔐 Admin Login</h2>
+        <input id="user" placeholder="Username">
+        <input id="pass" type="password" placeholder="Password">
+        <button onclick="login()">Kirish</button>
+        <p id="error" style="color:red"></p>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<header>
+    <h1>🍔 Zubayr Foods</h1>
+    <p>Admin Panel</p>
+</header>
+
+<div class="container">
+
+<!-- SAVATGA QO‘SHISH -->
+<div class="card">
+    <h3>➕ Savatga qo‘shish</h3>
+
+    <input id="name" placeholder="Mijoz ismi">
+
+    <select id="type">
+        <option>Mol shashlik</option>
+        <option>Tovuq shashlik</option>
+        <option>Qiyma shashlik</option>
+        <option>Somsa</option>
+        <option>Hot Dog</option>
+        <option>Fast Food</option>
+        <option>Non</option>
+        <option>Choy</option>
+        <option>Coca-Cola</option>
+    </select>
+
+    <input id="qty" type="number" placeholder="Soni">
+
+    <button onclick="addCart()">🛒 Savatga qo‘shish</button>
+</div>
+
+<!-- KORZINKA -->
+<div class="card">
+    <h3>🧺 Savat</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Mijoz</th>
+                <th>Mahsulot</th>
+                <th>Soni</th>
+            </tr>
+        </thead>
+        <tbody id="cart"></tbody>
+    </table>
+    <button onclick="confirmOrders()">✅ Buyurtmani tasdiqlash</button>
+</div>
+
+<!-- BUYURTMALAR -->
+<div class="card">
+    <h3>📋 Buyurtmalar</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Mijoz</th>
+                <th>Mahsulot</th>
+                <th>Soni</th>
+            </tr>
+        </thead>
+        <tbody id="orders"></tbody>
+    </table>
+</div>
+
+</div>
+</div>
+
+<script>
+/* LOGIN */
+function login(){
+    if(user.value==="admin" && pass.value==="1234"){
+        loginBox.style.display="none";
+        dashboard.classList.remove("hidden");
+    } else {
+        error.innerText="❌ Login yoki parol xato";
+    }
+}
+
+/* SAVAT */
+let cartData = [];
+let orderId = 0;
+
+function addCart(){
+    if(name.value==="" || qty.value==="") return;
+
+    cartData.push({
+        name: name.value,
+        type: type.value,
+        qty: qty.value
+    });
+    renderCart();
+}
+
+function renderCart(){
+    cart.innerHTML="";
+    cartData.forEach((c,i)=>{
+        cart.innerHTML += 
+        <tr>
+            <td>${i+1}</td>
+            <td>${c.name}</td>
+            <td>${c.type}</td>
+            <td>${c.qty}</td>
+        </tr>;
+    });
+}
+
+/* TASDIQLASH */
+function confirmOrders(){
+    cartData.forEach(c=>{
+        orderId++;
+        orders.innerHTML += 
+        <tr>
+            <td>${orderId}</td>
+            <td>${c.name}</td>
+            <td>${c.type}</td>
+            <td>${c.qty}</td>
+        </tr>;
+    });
+    cartData=[];
+    renderCart();
+}
+</script>
+
+</body>
+</html>
